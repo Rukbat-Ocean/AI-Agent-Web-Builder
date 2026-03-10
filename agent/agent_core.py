@@ -2,7 +2,7 @@
 import requests
 from agent_prompt import SYSTEM_PROMPT, REVIEWER_PROMPT
 
-ALIYUN_API_KEY = "sk-58f5c2727ace4068b652deb9424da367" # 🔑 请替换为你的真实 Key
+ALIYUN_API_KEY = "your api here" # 🔑 请替换为你的真实 Key
 API_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
 
 class BaseAgent:
