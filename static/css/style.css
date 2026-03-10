@@ -1,0 +1,333 @@
+/* ==================== 全局样式 ==================== */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+}
+
+/* ==================== 顶部导航栏 ==================== */
+header {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header .left,
+header .right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+header a {
+    color: #ecf0f1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+header a:hover {
+    text-decoration: underline;
+}
+
+/* ==================== 容器 ==================== */
+.container {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px 32px;
+}
+
+/* ==================== 标题 ==================== */
+h1 {
+    margin: 0 0 16px;
+    font-size: 24px;
+    color: #2c3e50;
+}
+
+h2 {
+    margin: 24px 0 12px;
+    font-size: 18px;
+    color: #34495e;
+}
+
+h3 {
+    margin: 16px 0 8px;
+    font-size: 15px;
+    color: #34495e;
+}
+
+/* ==================== 卡片 ==================== */
+.card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 16px 20px 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+/* ==================== 表格 ==================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    border: 1px solid #e0e0e0;
+    padding: 8px 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #fafafa;
+    font-weight: 600;
+}
+
+tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.role-col {
+    text-align: left;
+    font-weight: 600;
+}
+
+/* ==================== 徽章 ==================== */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+.badge-yes {
+    background-color: #27ae60;
+    color: #ffffff;
+}
+
+.badge-no {
+    background-color: #e74c3c;
+    color: #ffffff;
+}
+
+/* ==================== 表单元素 ==================== */
+input[type="text"],
+input[type="password"],
+select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    font-size: 14px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus,
+select:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+/* 管理页面的紧凑输入框 */
+.compact-input {
+    padding: 4px 6px;
+    font-size: 13px;
+}
+
+/* ==================== 按钮 ==================== */
+.btn {
+    padding: 6px 12px;
+    border-radius: 4px;
+    border: none;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-primary {
+    background-color: #7f8c8d;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #7f8c8d;
+}
+
+.btn-full {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ==================== 表单布局 ==================== */
+.form-inline {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.form-inline label {
+    font-size: 13px;
+}
+
+.form-inline input[type="text"],
+.form-inline input[type="password"],
+.form-inline select {
+    width: auto;
+    min-width: 120px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #34495e;
+    font-weight: 600;
+}
+
+/* ==================== 提示信息 ==================== */
+.note {
+    font-size: 12px;
+    color: #7f8c8d;
+    margin-top: 4px;
+}
+
+.error {
+    background-color: #fee;
+    color: #e74c3c;
+    padding: 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    border-left: 4px solid #e74c3c;
+}
+
+.welcome-text {
+    font-size: 16px;
+    color: #7f8c8d;
+    margin-bottom: 32px;
+}
+
+.welcome-message {
+    font-size: 16px;
+    color: #7f8c8d;
+    line-height: 1.6;
+}
+
+/* ==================== 登录页面特殊样式 ==================== */
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.login-container {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 40px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-container h1 {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.system-title {
+    text-align: center;
+    color: #7f8c8d;
+    font-size: 12px;
+    margin-top: 24px;
+}
+
+/* ==================== 导航卡片 ==================== */
+.nav-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.nav-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: block;
+}
+
+.nav-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.nav-card h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: #2c3e50;
+}
+
+.nav-card p {
+    margin: 0;
+    font-size: 14px;
+    color: #7f8c8d;
+}
+
+.nav-card-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+/* ==================== 信息展示 ==================== */
+.info-section {
+    margin-top: 20px;
+}
+
+.info-section h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+    color: #34495e;
+}
+
+.info-item {
+    display: flex;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-label {
+    width: 120px;
+    font-weight: 600;
+    color: #34495e;
+    font-size: 14px;
+}
+
+.info-value {
+    flex: 1;
+    color: #7f8c8d;
+    font-size: 14px;
+}

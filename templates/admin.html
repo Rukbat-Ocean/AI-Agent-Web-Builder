@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>系统管理后台</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="left">
+            <strong>管理后台</strong>
+        </div>
+        <div class="right">
+            <span>当前用户：{{ username }}</span>
+            <a href="{{ url_for('navigation') }}">返回导航</a>
+            <a href="{{ url_for('logout') }}">退出登录</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>系统配置概览</h1>
+
+        <!-- 1. 用户列表 -->
+        <div class="card">
+            <h2>用户列表（可编辑）</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>用户 ID</th>
+                        <th>用户名</th>
+                        <th>角色</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if users %}
+                        {% for user in users %}
+                            <tr>
+                                <form method="post" action="{{ url_for('admin') }}">
+                                    <input type="hidden" name="action" value="update_user">
+                                    <input type="hidden" name="user_id" value="{{ user.id }}">
+                                    <td>{{ user.id }}</td>
+                                    <td>
+                                        <input type="text" name="username" value="{{ user.username }}" class="compact-input">
+                                    </td>
+                                    <td>
+                                        <select name="role_id">
+                                            {% for role in roles %}
+                                                <option value="{{ role.id }}" {% if role.role_name == user.role_name %}selected{% endif %}>
+                                                    {{ role.role_name }}
+                                                </option>
+                                            {% endfor %}
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <button type="submit" class="btn btn-primary">保存</button>
+                                    </td>
+                                </form>
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="4">暂无用户</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+
+            <!-- 新建用户 -->
+            <h3 style="margin-top:16px; font-size:15px;">新建用户</h3>
+            <form method="post" action="{{ url_for('admin') }}" class="form-inline">
+                <input type="hidden" name="action" value="add_user">
+                <label>用户名：
+                    <input type="text" name="username_new" required>
+                </label>
+                <label>密码：
+                    <input type="password" name="password_new" required>
+                </label>
+                <label>角色：
+                    <select name="role_id_new" required>
+                        {% for role in roles %}
+                            <option value="{{ role.id }}">{{ role.role_name }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+                <button type="submit" class="btn btn-primary">创建用户</button>
+            </form>
+
+            <!-- 新建角色 -->
+            <h3 style="margin-top:16px; font-size:15px;">新建角色</h3>
+            <form method="post" action="{{ url_for('admin') }}" class="form-inline">
+                <input type="hidden" name="action" value="add_role">
+                <label>角色名称：
+                    <input type="text" name="role_name_new" required>
+                </label>
+                <button type="submit" class="btn btn-primary">创建角色</button>
+            </form>
+
+            <p class="note">提示：可以直接编辑上方表格中的用户名和角色，下方可以新增用户和角色。</p>
+        </div>
+
+        <!-- 2. 角色-权限矩阵 -->
+        <div class="card">
+            <h2>角色 - 权限矩阵（可点击切换）</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>角色 \\ 权限</th>
+                        {% for perm in permissions %}
+                            <th>{{ perm.permission_name }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if roles and permissions %}
+                        {% for role in roles %}
+                            <tr>
+                                <td class="role-col">{{ role.role_name }}</td>
+                                {% for perm in permissions %}
+                                    {% set key = role.id|string ~ '-' ~ perm.id|string %}
+                                    <td>
+                                        <form method="post" action="{{ url_for('admin') }}">
+                                            <input type="hidden" name="action" value="toggle_permission">
+                                            <input type="hidden" name="role_id" value="{{ role.id }}">
+                                            <input type="hidden" name="perm_id" value="{{ perm.id }}">
+                                            {% if key in role_permissions %}
+                                                <button type="submit" class="badge badge-yes">有权限</button>
+                                            {% else %}
+                                                <button type="submit" class="badge badge-no">无权限</button>
+                                            {% endif %}
+                                        </form>
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="{{ 1 + (permissions|length) }}">暂无角色或权限数据</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+            <p class="note">
+                点击绿色/红色按钮可以在“有权限”与“无权限”之间切换，结果会同步到数据库的 role_permission 表中。
+            </p>
+        </div>
+    </div>
+</body>
+</html>

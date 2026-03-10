@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>导航页</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="left">
+            <strong>系统导航</strong>
+        </div>
+        <div class="right">
+            <span>当前用户：{{ username }}</span>
+            <a href="/logout">退出登录</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>欢迎, {{ username }}!</h1>
+        <p class="welcome-text">请选择要访问的功能模块</p>
+
+        <div class="nav-cards">
+            <a href="/user" class="nav-card">
+                <h2>用户页面</h2>
+                <p>查看和管理个人信息</p>
+            </a>
+
+            <a href="/admin" class="nav-card">
+                <h2>管理后台</h2>
+                <p>系统配置与权限管理</p>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

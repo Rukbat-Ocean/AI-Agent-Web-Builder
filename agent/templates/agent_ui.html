@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>代码生成 Agent UI</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <style>
+        /* 1. 调整全局默认字体大小，使其更紧凑、适合阅读代码 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 14px; 
+            background-color: #f4f7f6;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        .chat-container {
+            width: 100%;
+            max-width: 900px; /* 稍微加宽一点，方便看长代码 */
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            height: 90vh;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #2c3e50;
+            color: #fff;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .reset-btn {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+        .reset-btn:hover { background: #c0392b; }
+        
+        .chat-box {
+            flex: 1;
+            padding: 20px 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .message {
+            max-width: 85%;
+            padding: 12px 18px;
+            border-radius: 8px;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+        
+        /* AI 的消息 */
+        .message.assistant {
+            align-self: flex-start;
+            background: #f8f9fa;
+            color: #2c3e50;
+            border: 1px solid #e9ecef;
+        }
+        
+        /* 用户的消息 */
+        .message.user {
+            align-self: flex-end;
+            background: #3498db;
+            color: #fff;
+        }
+
+        /* 2. 彻底修复代码块的排版和边距 */
+        .message pre {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 10px 0;
+            font-size: 13.5px; /* 代码字体稍微小一点 */
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+        }
+        .message pre code {
+            padding: 0;
+            background: transparent;
+            white-space: pre;
+        }
+        /* 行内代码样式 */
+        .message code {
+            background: rgba(0,0,0,0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: "Consolas", "Monaco", monospace;
+            font-size: 13px;
+            color: #d63200;
+        }
+        .message.user code {
+            background: rgba(255,255,255,0.2);
+            color: #fff;
+        }
+        
+        /* 避免段落产生过多空隙 */
+        .message p { margin: 0 0 10px 0; }
+        .message p:last-child { margin: 0; }
+        
+        .input-area {
+            padding: 16px 24px;
+            background: #fff;
+            border-top: 1px solid #eaeaea;
+            display: flex;
+            gap: 12px;
+        }
+        
+        textarea {
+            flex: 1;
+            padding: 12px 14px;
+            border: 1px solid #dcdcdc;
+            border-radius: 8px;
+            resize: none;
+            height: 24px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        button.send-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 0 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        button.send-btn:hover { background: #219653; }
+        
+        .loading {
+            align-self: flex-start;
+            color: #7f8c8d;
+            font-size: 13px;
+            display: none;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-container">
+    <div class="header">
+        <span>🤖 db_toy_model 代码生成 Agent</span>
+        <div>
+            <button class="merge-btn" onclick="mergeToMain()" style="background: #f39c12; color: #fff; border: none; padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; margin-right: 10px;">⚡ 内嵌到主代码</button>
+            <button class="reset-btn" onclick="sendMessage('reset')">清空记忆</button>
+        </div>
+    </div>
+    
+    <div class="chat-box" id="chat-box">
+        <div class="message assistant">
+            你好！我是 db_toy_model 代码生成助手。请告诉我新接口的 URL、功能以及所需的数据库字段。
+        </div>
+    </div>
+    <div class="loading" id="loading">Agent 思考中，这可能需要几十秒的时间...</div>
+
+    <div class="input-area">
+        <textarea id="user-input" placeholder="输入需求，支持换行 (Enter 发送，Shift+Enter 换行)..."></textarea>
+        <button class="send-btn" onclick="handleSend()">发送</button>
+    </div>
+</div>
+
+<script>
+    // 3. 配置 Marked.js，启用语法高亮，并正确处理普通文本的换行
+    marked.setOptions({
+        highlight: function(code, lang) {
+            const language = hljs.getLanguage(lang) ? lang : 'plaintext';
+            return hljs.highlight(code, { language }).value;
+        },
+        breaks: true // 将普通的 \n 转换为 <br>，但不会影响代码块内部
+    });
+
+    const chatBox = document.getElementById('chat-box');
+    const userInput = document.getElementById('user-input');
+    const loading = document.getElementById('loading');
+
+    userInput.addEventListener('keypress', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            handleSend();
+        }
+    });
+
+    function handleSend() {
+        const text = userInput.value.trim();
+        if (!text) return;
+        sendMessage(text);
+        userInput.value = '';
+    }
+
+    async function sendMessage(message) {
+        if (message !== 'reset') {
+            appendMessage('user', message);
+        }
+        
+        loading.style.display = 'block';
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        try {
+            const response = await fetch('/chat', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: message })
+            });
+            const data = await response.json();
+            
+            // 使用 marked 库正确解析 Markdown，不再使用简陋的正则替换
+            const formattedReply = marked.parse(data.reply);
+            appendMessage('assistant', formattedReply, true);
+            
+        } catch (error) {
+            appendMessage('assistant', '⚠️ 请求出错，请检查后台服务是否运行。');
+        } finally {
+            loading.style.display = 'none';
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    }
+
+    function appendMessage(role, text, isHtml = false) {
+        const div = document.createElement('div');
+        div.className = `message ${role}`;
+        if (isHtml) {
+            div.innerHTML = text;
+        } else {
+            div.innerText = text; // user input stays as raw text
+        }
+        chatBox.appendChild(div);
+    }
+    
+    async function mergeToMain() {
+        if (!confirm("确定要将刚才生成的代码正式合并入 main.py 和 eng.db 吗？")) return;
+        
+        loading.style.display = 'block';
+        loading.innerText = '正在执行合并逻辑，请稍候...';
+        
+        try {
+            const response = await fetch('/merge', { method: 'POST' });
+            const data = await response.json();
+            
+            const formattedReply = marked.parse(data.reply);
+            appendMessage('assistant', formattedReply, true);
+        } catch (error) {
+            appendMessage('assistant', '⚠️ 请求出错，请检查后台服务。');
+        } finally {
+            loading.style.display = 'none';
+            loading.innerText = 'Agent 思考中，这可能需要几十秒的时间...';
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    }
+</script>
+
+</body>
+</html>

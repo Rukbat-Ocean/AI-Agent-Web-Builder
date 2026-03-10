@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>团队公告</title>
+</head>
+<body>
+    <h1>团队公告</h1>
+    
+    <!-- 新增公告表单 -->
+    <form method="POST" action="/announcements">
+        <label for="title">标题：</label>
+        <input type="text" id="title" name="title" required><br>
+        
+        <label for="content">内容：</label>
+        <textarea id="content" name="content" rows="4" cols="50" required></textarea><br>
+        
+        <button type="submit">发布</button>
+    </form>
+    
+    <!-- 公告列表 -->
+    <h2>公告列表</h2>
+    <ul>
+        {% for announcement in announcements %}
+            <li>{{ announcement.title }} - {{ announcement.author }} 发布于 {{ announcement.created_at }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

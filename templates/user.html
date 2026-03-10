@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>用户页面</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="left">
+            <strong>用户页面</strong>
+        </div>
+        <div class="right">
+            <span>当前用户：{{ username }}</span>
+            <a href="/navigation">返回导航</a>
+            <a href="/logout">退出登录</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>欢迎, {{ username }}!</h1>
+
+        <div class="card">
+            <p class="welcome-message">这是您的个人用户页面。您可以在这里查看个人信息和系统状态。</p>
+            
+            <div class="info-section">
+                <h2>个人信息</h2>
+                <div class="info-item">
+                    <div class="info-label">用户名</div>
+                    <div class="info-value">{{ username }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">登录状态</div>
+                    <div class="info-value">已登录</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">账户类型</div>
+                    <div class="info-value">标准用户</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

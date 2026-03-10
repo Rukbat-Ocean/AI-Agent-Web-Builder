@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>项目提案管理</title>
+</head>
+<body>
+    <h1>项目提案列表</h1>
+
+    <!-- 新建提案表单 -->
+    {% if not is_admin %}
+        <form action="{{ url_for('proposals_view') }}" method="post">
+            <label for="title">标题:</label><br />
+            <input type="text" id="title" name="title"><br /><br />
+
+            <label for="description">描述:</label><br />
+            <textarea id="description" name="description"></textarea><br /><br />
+
+            <button type="submit">提交提案</button>
+        </form>
+    {% endif %}
+
+    <!-- 列表显示 -->
+    <table border="1">
+        <tr>
+            <th>编号</th>
+            <th>标题</th>
+            <th>描述</th>
+            <th>状态</th>
+            <th>创建时间</th>
+            <th>操作</th>
+        </tr>
+        {% for proposal in proposals %}
+            <tr>
+                <td>{{ proposal.id }}</td>
+                <td><a href="{{ url_for('proposal_view', id=proposal.id) }}">{{ proposal.title }}</a></td>
+                <td>{{ proposal.description }}</td>
+                <td>{{ '已审核' if proposal.status else '未审核' }}</td>
+                <td>{{ proposal.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                {% if is_admin %}
+                    <td><a href="{{ url_for('proposal_edit', id=proposal.id) }}">编辑</a></td>
+                    <td><a href="{{ url_for('delete_proposal', id=proposal.id) }}">删除</a></td>
+                {% endif %}
+            </tr>
+        {% endfor %}
+    </table>
+
+    <!-- 分页导航 -->
+    {% if pages > 1 %}
+        <div>
+            {% for p in range(1, pages+1) %}
+                {% if p == current_page %}
+                    {{ p }}
+                {% else %}
+                    <a href="{{ url_for('proposals_view', page=p) }}">{{ p }}</a>
+                {% endif %}
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- 提交新提案的提示信息 -->
+    {% if new_submission_success %}
+        提交成功！
+    {% endif %}
+
+    <form action="{{ url_for('proposals_view') }}" method="post">
+        <button type="submit">返回列表</button>
+    </form>
+
+    <!-- 帮助文档链接（可选） -->
+    <p><a href="#">帮助文档</a></p>
+</body>
+</html>
