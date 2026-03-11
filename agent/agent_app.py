@@ -63,6 +63,8 @@ def chat():
     except Exception as e:
         print("⚠️ 工作区解析/写入沙盒时出错:")
         traceback.print_exc()
+        # 🚀 必须把这句话加上，这样如果 SQL 挂了，你会在网页直接看到大红叉！
+        return jsonify({'reply': f'### ❌ 沙盒部署发生致命错误\n\n```text\n{str(e)}\n```'})
 
     return jsonify({'reply': final_reply})
 

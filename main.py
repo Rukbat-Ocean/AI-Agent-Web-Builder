@@ -139,7 +139,10 @@ def logout():
     session.pop('role_id', None)
     return redirect(url_for('login'))
 
+
+
 if __name__ == '__main__':
-    app.run()
+    # 开启 debug=True 后，文件改动会自动触发热重载
+    app.run(port=5000, debug=True)
 
 

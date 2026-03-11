@@ -25,10 +25,11 @@ def bypass_permissions(self, role_id):
 EngineDatabase.get_permissions_by_role = bypass_permissions
 # =====================================================================
 
-# 每次启动/重载时，复制一份新的沙盒数据库，保护主工程数据
+# 仅当沙盒数据库【不存在】时才从主库复制一份
+# 绝对不能在热重载时覆盖，否则 Agent 刚写入的业务表会被清空！
 real_db_path = os.path.join(BASE_DIR, 'eng.db')
 preview_db_path = os.path.join(BASE_DIR, 'eng_preview.db')
-if os.path.exists(real_db_path):
+if os.path.exists(real_db_path) and not os.path.exists(preview_db_path):
     shutil.copy2(real_db_path, preview_db_path)
 
 app = Flask(__name__, 
